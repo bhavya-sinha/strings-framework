@@ -1,0 +1,34 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@poc/settings",
+  "projectType": "application",
+  "root": "apps/settings",
+  "sourceRoot": "apps/settings/src",
+  "targets": {
+    "dev": {
+      "command": "pnpm run dev",
+      "options": { "cwd": "apps/settings" }
+    },
+    "build": {
+      "command": "pnpm run build",
+      "options": { "cwd": "apps/settings" },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "test": {
+      "command": "pnpm run test",
+      "options": { "cwd": "apps/settings" }
+    },
+    "typecheck": {
+      "command": "pnpm run typecheck",
+      "options": { "cwd": "apps/settings" }
+    },
+    "lint": {
+      "command": "pnpm run lint",
+      "options": { "cwd": "apps/settings" }
+    },
+    "pretty": {
+      "command": "pnpm run pretty",
+      "options": { "cwd": "apps/settings" }
+    }
+  }
+}

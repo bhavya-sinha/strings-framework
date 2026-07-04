@@ -1,0 +1,23 @@
+{
+  "title": "Reports",
+  "nav": {
+    "home": "Home",
+    "list": "Report List"
+  },
+  "home": {
+    "description": "View and manage reports. This app demonstrates list rendering with localized strings."
+  },
+  "list": {
+    "title": "Report List",
+    "appLabel": "Running in app: {app}",
+    "columns": {
+      "name": "Name",
+      "status": "Status"
+    },
+    "status": {
+      "ready": "Ready",
+      "pending": "Pending"
+    },
+    "total": "{count} reports"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "baseUrl": "./src",
+    "paths": {
+      "@poc/framework": ["../../../packages/framework/src"],
+      "@poc/ui-kit": ["../../../packages/ui-kit/src"],
+      "@common/*": ["./common/*"],
+      "@components/*": ["./components/*"],
+      "@context/*": ["./context/*"],
+      "@features/*": ["./features/*"]
+    }
+  },
+  "include": ["src"]
+}

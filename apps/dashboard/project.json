@@ -1,0 +1,46 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@poc/dashboard",
+  "projectType": "application",
+  "root": "apps/dashboard",
+  "sourceRoot": "apps/dashboard/src",
+  "targets": {
+    "dev": {
+      "command": "pnpm run dev",
+      "options": {
+        "cwd": "apps/dashboard"
+      }
+    },
+    "build": {
+      "command": "pnpm run build",
+      "options": {
+        "cwd": "apps/dashboard"
+      },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "test": {
+      "command": "pnpm run test",
+      "options": {
+        "cwd": "apps/dashboard"
+      }
+    },
+    "typecheck": {
+      "command": "pnpm run typecheck",
+      "options": {
+        "cwd": "apps/dashboard"
+      }
+    },
+    "lint": {
+      "command": "pnpm run lint",
+      "options": {
+        "cwd": "apps/dashboard"
+      }
+    },
+    "pretty": {
+      "command": "pnpm run pretty",
+      "options": {
+        "cwd": "apps/dashboard"
+      }
+    }
+  }
+}

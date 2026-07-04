@@ -1,0 +1,19 @@
+{
+  "title": "Settings",
+  "nav": {
+    "home": "Home",
+    "preferences": "Preferences"
+  },
+  "home": {
+    "description": "Configure app preferences. This app demonstrates locale/theme settings as an i18n insertion point."
+  },
+  "preferences": {
+    "title": "Preferences",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "locale": "Locale",
+    "save": "Save",
+    "current": "Current: {theme} theme, {locale} locale"
+  }
+}

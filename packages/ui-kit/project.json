@@ -1,0 +1,34 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@poc/ui-kit",
+  "projectType": "library",
+  "root": "packages/ui-kit",
+  "sourceRoot": "packages/ui-kit/src",
+  "targets": {
+    "build": {
+      "command": "pnpm run build",
+      "options": {
+        "cwd": "packages/ui-kit"
+      },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "typecheck": {
+      "command": "pnpm run typecheck",
+      "options": {
+        "cwd": "packages/ui-kit"
+      }
+    },
+    "lint": {
+      "command": "pnpm run lint",
+      "options": {
+        "cwd": "packages/ui-kit"
+      }
+    },
+    "pretty": {
+      "command": "pnpm run pretty",
+      "options": {
+        "cwd": "packages/ui-kit"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@poc/dashboard",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b",
+    "build": "vite build",
+    "lint": "eslint . --quiet",
+    "preview": "vite preview",
+    "pretty": "prettier --config ../../.prettierrc.yml --check ./src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@poc/framework": "workspace:*",
+    "@poc/ui-kit": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router-dom": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^12.1.5",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^17.0.3",
+    "@types/react-dom": "^17.0.3",
+    "@types/react-router-dom": "^5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "catalog:",
+    "jsdom": "^26.1.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "catalog:",
+    "typescript": "^5.8.0",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}
