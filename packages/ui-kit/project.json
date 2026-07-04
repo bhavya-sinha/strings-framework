@@ -4,6 +4,7 @@
   "projectType": "library",
   "root": "packages/ui-kit",
   "sourceRoot": "packages/ui-kit/src",
+  "tags": ["scope:shared", "type:ui"],
   "targets": {
     "build": {
       "command": "pnpm run build",

@@ -4,6 +4,7 @@
   "projectType": "application",
   "root": "apps/reports",
   "sourceRoot": "apps/reports/src",
+  "tags": ["scope:app", "type:app"],
   "targets": {
     "dev": {
       "command": "pnpm run dev",

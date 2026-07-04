@@ -1,0 +1,45 @@
+{
+  "name": "@poc/strings",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json --force",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --quiet",
+    "pretty": "prettier --config ../../.prettierrc.yml --check ./src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "i18next": "catalog:",
+    "i18next-browser-languagedetector": "catalog:",
+    "i18next-resources-to-backend": "catalog:",
+    "react": "catalog:",
+    "react-i18next": "catalog:"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^12.1.5",
+    "@types/react": "^17.0.3",
+    "@types/react-dom": "^17.0.3",
+    "eslint": "catalog:",
+    "jsdom": "^26.1.0",
+    "prettier": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "^5.8.0",
+    "vitest": "catalog:"
+  }
+}

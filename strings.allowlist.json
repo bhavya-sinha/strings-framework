@@ -1,0 +1,7 @@
+[
+  {
+    "keys": ["dashboard.home.description", "reports.home.description", "settings.home.description"],
+    "reason": "Each app has a unique home description until promoted",
+    "owner": "platform"
+  }
+]

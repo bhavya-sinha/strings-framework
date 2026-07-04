@@ -1,0 +1,10 @@
+{
+  "name": "@poc/strings-common",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./generated/en/common.json": "./generated/en/common.json"
+  },
+  "files": ["generated", "strings"]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Tableau de bord",
+  "nav": {
+    "todos": "Tâches"
+  },
+  "home": {
+    "description": "Bienvenue sur le tableau de bord."
+  },
+  "todos": {
+    "title": "Liste de tâches",
+    "placeholder": "Ajouter une tâche...",
+    "empty": "Aucune tâche pour le moment."
+  }
+}

@@ -1,7 +1,6 @@
 {
   "title": "Dashboard",
   "nav": {
-    "home": "Home",
     "todos": "Todos"
   },
   "home": {
@@ -9,10 +8,10 @@
   },
   "todos": {
     "title": "Todo List",
-    "appLabel": "Running in app: {app}",
     "placeholder": "Add a todo...",
-    "add": "Add",
     "empty": "No todos yet. Add one above.",
-    "count": "{count} items"
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "tooltip": "<strong>{{count}}</strong> todos pending. <em>Click to review</em>."
   }
 }

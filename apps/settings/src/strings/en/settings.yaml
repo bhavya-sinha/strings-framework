@@ -1,0 +1,12 @@
+title: Settings
+nav:
+  preferences: Preferences
+home:
+  description: Configure app preferences. This app demonstrates locale/theme settings as an i18n insertion point.
+preferences:
+  title: User Preferences
+  theme: Theme
+  themeLight: Light
+  themeDark: Dark
+  locale: Locale
+  current: 'Current: {{theme}} theme, {{locale}} locale'

@@ -1,7 +1,6 @@
 import { useAppConfig } from '@poc/framework'
+import { useStrings } from '@poc/strings'
 import { Card } from '@poc/ui-kit'
-
-import { getReportsString } from '../../strings'
 
 const MOCK_REPORTS = [
   { id: '1', name: 'Weekly Summary', status: 'ready' },
@@ -11,30 +10,31 @@ const MOCK_REPORTS = [
 
 export const ReportsListFeature = () => {
   const { appName } = useAppConfig()
+  const { getString } = useStrings()
 
   return (
-    <Card title={getReportsString('list.title')}>
+    <Card title={getString('reports.list.title')}>
       <p className="mb-4 text-sm text-gray-500">
-        {getReportsString('list.appLabel', { app: appName })}
+        {getString('common.labels.appRunning', { app: appName })}
       </p>
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-border">
-            <th className="py-2 font-medium">{getReportsString('list.columns.name')}</th>
-            <th className="py-2 font-medium">{getReportsString('list.columns.status')}</th>
+            <th className="py-2 font-medium">{getString('reports.list.columns.name')}</th>
+            <th className="py-2 font-medium">{getString('reports.list.columns.status')}</th>
           </tr>
         </thead>
         <tbody>
           {MOCK_REPORTS.map(report => (
             <tr key={report.id} className="border-b border-border">
               <td className="py-2">{report.name}</td>
-              <td className="py-2 capitalize">{getReportsString(`list.status.${report.status}` as never)}</td>
+              <td className="py-2 capitalize">{getString(`reports.list.status.${report.status}`)}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p className="mt-4 text-sm text-gray-500">
-        {getReportsString('list.total', { count: MOCK_REPORTS.length })}
+        {getString('reports.list.total', { count: MOCK_REPORTS.length })}
       </p>
     </Card>
   )

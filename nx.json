@@ -2,8 +2,9 @@
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "namedInputs": {
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
-    "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json"],
-    "production": ["default", "!{projectRoot}/**/*.test.{ts,tsx}", "!{projectRoot}/**/__tests__/**/*"]
+    "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json", "{workspaceRoot}/strings.allowlist.json"],
+    "production": ["default", "!{projectRoot}/**/*.test.{ts,tsx}", "!{projectRoot}/**/__tests__/**/*"],
+    "stringsGenerated": ["{projectRoot}/**/strings/generated/**", "{projectRoot}/**/strings/en/**", "{projectRoot}/**/strings/fr/**"]
   },
   "targetDefaults": {
     "build": {

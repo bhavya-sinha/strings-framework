@@ -1,12 +1,14 @@
 import { AppConfigContext } from '@poc/framework'
+import { useStrings } from '@poc/strings'
 import { BrowserRouter as Router, Link, Route, Switch } from 'react-router-dom'
 
 import { AppLayout } from '@components/app-layout'
 import { ReportsAppProvider } from '@context/reports-app-context'
 import { ReportsListFeature } from '@features/reports-list/reports-list-feature'
-import { getReportsString } from './strings'
 
 export const App = () => {
+  const { getString } = useStrings()
+
   return (
     <AppConfigContext.Provider
       value={{
@@ -19,21 +21,21 @@ export const App = () => {
       <ReportsAppProvider>
         <Router>
           <AppLayout
-            title={getReportsString('title')}
+            title={getString('reports.title')}
             nav={
               <>
                 <Link className="text-sm text-primary hover:underline" to="/">
-                  {getReportsString('nav.home')}
+                  {getString('common.nav.home')}
                 </Link>
                 <Link className="text-sm text-primary hover:underline" to="/list">
-                  {getReportsString('nav.list')}
+                  {getString('reports.nav.list')}
                 </Link>
               </>
             }
           >
             <Switch>
               <Route exact path="/">
-                <p className="text-gray-600">{getReportsString('home.description')}</p>
+                <p className="text-gray-600">{getString('reports.home.description')}</p>
               </Route>
               <Route path="/list">
                 <ReportsListFeature />

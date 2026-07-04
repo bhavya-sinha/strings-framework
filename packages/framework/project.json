@@ -4,6 +4,7 @@
   "projectType": "library",
   "root": "packages/framework",
   "sourceRoot": "packages/framework/src",
+  "tags": ["scope:shared", "type:framework"],
   "targets": {
     "build": {
       "command": "pnpm run build",

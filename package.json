@@ -5,12 +5,17 @@
   "packageManager": "pnpm@9.5.0",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "build": "nx run-many -t build",
-    "dev": "nx run @poc/dashboard:dev",
+    "build": "pnpm strings:gen && nx run-many -t build",
+    "dev": "pnpm strings:gen && nx run @poc/dashboard:dev",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
-    "pretty": "nx run-many -t pretty"
+    "pretty": "nx run-many -t pretty",
+    "strings": "pnpm strings:gen && pnpm strings:lint && pnpm strings:status",
+    "strings:gen": "tsx packages/strings/cli/gen.ts",
+    "strings:lint": "tsx packages/strings/cli/lint.ts",
+    "strings:status": "tsx packages/strings/cli/status.ts",
+    "strings:watch": "tsx packages/strings/cli/gen.ts --watch"
   },
   "devDependencies": {
     "@eslint/compat": "^1.2.8",
@@ -36,5 +41,9 @@
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "typescript-eslint": "catalog:"
+  },
+  "dependencies": {
+    "js-yaml": "catalog:",
+    "tsx": "catalog:"
   }
 }

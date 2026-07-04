@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@poc/strings-common",
+  "projectType": "library",
+  "root": "packages/strings-common",
+  "sourceRoot": "packages/strings-common/strings",
+  "tags": ["scope:strings", "type:content"],
+  "targets": {}
+}

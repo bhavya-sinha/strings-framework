@@ -1,6 +1,6 @@
 # strings-framework
 
-PlatformUI-like monorepo POC for experimenting with i18n patterns. Built with pnpm workspaces, Nx, Vite, Vitest, and Tailwind.
+A monorepo POC for experimenting with i18n / strings-framework patterns. Built with pnpm workspaces, Nx, Vite, Vitest, and Tailwind.
 
 ## Structure
 
@@ -10,8 +10,10 @@ apps/
   settings/
   reports/
 packages/
-  framework/   # shared React context, hooks, types
-  ui-kit/      # shared UI components + Tailwind preset
+  framework/        # shared React context, hooks, types
+  ui-kit/           # shared UI components + Tailwind preset
+  strings/          # @poc/strings — i18n framework + CLI
+  strings-common/   # @poc/strings-common — shared copy (common namespace)
 ```
 
 ## Prerequisites
@@ -42,17 +44,23 @@ corepack prepare pnpm@9.5.0 --activate
 pnpm install
 ```
 
-2. **Start the dashboard app** (default dev target):
+2. **Generate string bundles** (runs automatically on `dev`/`build`, or run manually):
+
+```bash
+pnpm strings:gen
+```
+
+3. **Start the dashboard app** (default dev target):
 
 ```bash
 pnpm dev
 ```
 
-3. **Open the app** in your browser at [http://localhost:5173](http://localhost:5173).
+4. **Open the app** in your browser at [http://localhost:5173](http://localhost:5173).
 
    Vite prints the exact URL in the terminal. If port 5173 is already in use, Vite picks the next available port (e.g. 5174).
 
-Nx builds shared packages (`framework`, `ui-kit`) automatically before starting the app.
+Nx builds shared packages (`framework`, `ui-kit`, `strings`) automatically before starting the app.
 
 ## Running other apps
 
@@ -67,13 +75,26 @@ pnpm nx run @poc/reports:dev
 
 ```bash
 pnpm install
-pnpm dev          # start dashboard app (Vite)
-pnpm build        # build all packages and apps
-pnpm test         # run vitest across apps
-pnpm lint         # eslint across workspace
-pnpm typecheck    # tsc across workspace
+pnpm dev              # generate strings + start dashboard (Vite)
+pnpm build            # generate strings + build all packages and apps
+pnpm test             # run vitest across apps
+pnpm lint             # eslint across workspace
+pnpm typecheck        # tsc across workspace
+pnpm strings:gen      # compile YAML → JSON + types
+pnpm strings:lint     # duplicate/coverage/staleness checks
+pnpm strings:status   # string catalog report
 ```
 
-## i18n placeholder
+## Strings & localization
 
-Each app includes a `src/strings/` folder with `strings.json` and a typed `getString` helper (mirroring PlatformUI's pattern). This is the intended insertion point for a shared i18n framework.
+Each app owns co-located YAML under `src/strings/<lng>/<app>.yaml`. The CLI compiles to JSON and generates typed keys. Apps use:
+
+```tsx
+import { useStrings, String } from '@poc/strings'
+
+const { getString } = useStrings()
+getString('dashboard.title')
+<String stringID="common.buttons.save" />
+```
+
+See [docs/strings.md](docs/strings.md) for full workflows (add a string, promote to common, add a language, onboard a new app).

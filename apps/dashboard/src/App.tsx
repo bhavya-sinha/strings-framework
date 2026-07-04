@@ -1,12 +1,14 @@
 import { AppConfigContext } from '@poc/framework'
+import { useStrings } from '@poc/strings'
 import { BrowserRouter as Router, Link, Route, Switch } from 'react-router-dom'
 
 import { AppLayout } from '@components/app-layout'
 import { DashboardAppProvider } from '@context/dashboard-app-context'
 import { TodoFeature } from '@features/todo/todo-feature'
-import { getDashboardString } from './strings'
 
 export const App = () => {
+  const { getString } = useStrings()
+
   return (
     <AppConfigContext.Provider
       value={{
@@ -19,21 +21,21 @@ export const App = () => {
       <DashboardAppProvider>
         <Router>
           <AppLayout
-            title={getDashboardString('title')}
+            title={getString('dashboard.title')}
             nav={
               <>
                 <Link className="text-sm text-primary hover:underline" to="/">
-                  {getDashboardString('nav.home')}
+                  {getString('common.nav.home')}
                 </Link>
                 <Link className="text-sm text-primary hover:underline" to="/todos">
-                  {getDashboardString('nav.todos')}
+                  {getString('dashboard.nav.todos')}
                 </Link>
               </>
             }
           >
             <Switch>
               <Route exact path="/">
-                <p className="text-gray-600">{getDashboardString('home.description')}</p>
+                <p className="text-gray-600">{getString('dashboard.home.description')}</p>
               </Route>
               <Route path="/todos">
                 <TodoFeature />

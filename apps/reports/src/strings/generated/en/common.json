@@ -1,0 +1,12 @@
+{
+  "buttons": {
+    "save": "Save",
+    "add": "Add"
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "labels": {
+    "appRunning": "Running in app: {{app}}"
+  }
+}

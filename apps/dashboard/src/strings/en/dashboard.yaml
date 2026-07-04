@@ -1,0 +1,12 @@
+title: Dashboard
+nav:
+  todos: Todos
+home:
+  description: Welcome to the dashboard app. Navigate to Todos to try the shared packages.
+todos:
+  title: Todo List
+  placeholder: Add a todo...
+  empty: No todos yet. Add one above.
+  count_one: '{{count}} item'
+  count_other: '{{count}} items'
+  tooltip: '<strong>{{count}}</strong> todos pending. <em>Click to review</em>.'

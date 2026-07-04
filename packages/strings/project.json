@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@poc/strings",
+  "projectType": "library",
+  "root": "packages/strings",
+  "sourceRoot": "packages/strings/src",
+  "tags": ["scope:strings", "type:framework"],
+  "targets": {
+    "build": {
+      "command": "pnpm run build",
+      "options": {
+        "cwd": "packages/strings"
+      },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "typecheck": {
+      "command": "pnpm run typecheck",
+      "options": {
+        "cwd": "packages/strings"
+      }
+    },
+    "lint": {
+      "command": "pnpm run lint",
+      "options": {
+        "cwd": "packages/strings"
+      }
+    },
+    "pretty": {
+      "command": "pnpm run pretty",
+      "options": {
+        "cwd": "packages/strings"
+      }
+    },
+    "test": {
+      "command": "pnpm run test",
+      "options": {
+        "cwd": "packages/strings"
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@
   "projectType": "application",
   "root": "apps/settings",
   "sourceRoot": "apps/settings/src",
+  "tags": ["scope:app", "type:app"],
   "targets": {
     "dev": {
       "command": "pnpm run dev",
