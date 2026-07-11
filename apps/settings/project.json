@@ -10,8 +10,17 @@
       "command": "pnpm run dev",
       "options": { "cwd": "apps/settings" }
     },
+    "dev:vite": {
+      "command": "pnpm run dev:vite",
+      "options": { "cwd": "apps/settings" }
+    },
     "build": {
       "command": "pnpm run build",
+      "options": { "cwd": "apps/settings" },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "build:vite": {
+      "command": "pnpm run build:vite",
       "options": { "cwd": "apps/settings" },
       "outputs": ["{projectRoot}/dist"]
     },

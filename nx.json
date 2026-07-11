@@ -13,7 +13,16 @@
       "cache": true,
       "dependsOn": ["^build"]
     },
+    "build:vite": {
+      "inputs": ["production", "^production"],
+      "outputs": ["{projectRoot}/dist"],
+      "cache": true,
+      "dependsOn": ["^build"]
+    },
     "dev": {
+      "dependsOn": ["^build"]
+    },
+    "dev:vite": {
       "dependsOn": ["^build"]
     },
     "test": {

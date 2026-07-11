@@ -10,8 +10,17 @@
       "command": "pnpm run dev",
       "options": { "cwd": "apps/reports" }
     },
+    "dev:vite": {
+      "command": "pnpm run dev:vite",
+      "options": { "cwd": "apps/reports" }
+    },
     "build": {
       "command": "pnpm run build",
+      "options": { "cwd": "apps/reports" },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "build:vite": {
+      "command": "pnpm run build:vite",
       "options": { "cwd": "apps/reports" },
       "outputs": ["{projectRoot}/dist"]
     },
