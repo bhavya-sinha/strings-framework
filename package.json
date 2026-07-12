@@ -7,7 +7,7 @@
     "preinstall": "npx only-allow pnpm",
     "build": "pnpm strings:gen && nx run-many -t build",
     "build:vite": "pnpm strings:gen && nx run-many -t build:vite",
-    "dev": "pnpm strings:gen && concurrently -k -n strings,web \"pnpm strings:watch\" \"nx run @poc/dashboard:dev\"",
+    "dev": "pnpm strings:gen && nx run @poc/dashboard:dev",
     "dev:vite": "pnpm strings:gen && nx run @poc/dashboard:dev:vite",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",

@@ -10,7 +10,7 @@ This repo uses a co-located YAML strings pipeline powered by `@poc/strings`. All
 ## Add a string
 
 1. Edit your app's YAML: `apps/<app>/src/strings/en/<app>.yaml`
-2. Under `pnpm dev`, a **value** edit hot-reloads natively (webpack imports YAML directly). Run `pnpm strings:gen` only when you add/rename **keys** so the typed `string-keys.ts` stays in sync.
+2. Under `pnpm dev`, a **value** edit hot-reloads natively (webpack imports YAML directly). Adding/renaming a **key** auto-refreshes the typed `string-keys.ts` on the next rebuild via `GenerateStringTypesPlugin` — no manual `pnpm strings:gen` needed for keys either. (`strings:gen` is still needed when namespaces/apps change, since it regenerates `app-i18n.ts`.)
 3. Use it:
 
 ```tsx
@@ -71,8 +71,10 @@ render(
 pnpm strings:gen      # generate app-i18n.ts + typed string-keys.ts (JSON only for a Vite app)
 pnpm strings:lint     # duplicates, coverage, orphan keys; use --ci in CI
 pnpm strings:status   # searchable catalog + per-language coverage
-pnpm strings:watch    # re-validate + refresh types on YAML change
+pnpm strings:watch    # optional: re-validate + refresh types on YAML change (not part of `pnpm dev`)
 ```
+
+During `pnpm dev`/build the webpack `GenerateStringTypesPlugin` regenerates each app's `string-keys.ts` automatically (diff-guarded), so you rarely need `strings:watch`. Values hot-reload via `yaml-loader`.
 
 ## Plurals
 

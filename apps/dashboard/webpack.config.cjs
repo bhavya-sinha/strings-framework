@@ -7,6 +7,8 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 
+const { GenerateStringTypesPlugin } = require('../../packages/strings/webpack/GenerateStringTypesPlugin.cjs')
+
 const isProd = process.env.NODE_ENV === 'production'
 
 const WORKSPACE_ROOT = path.resolve(__dirname, '../..')
@@ -88,6 +90,7 @@ module.exports = {
   },
 
   plugins: [
+    new GenerateStringTypesPlugin({ app: 'dashboard' }),
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, 'index.html')
     }),
