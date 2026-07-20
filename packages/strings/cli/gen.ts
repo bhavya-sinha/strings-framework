@@ -6,6 +6,7 @@ import {
   flattenObject,
   getAppNames,
   getAppStringsDir,
+  isWebpackApp,
   parseYamlPath,
   readYamlFile,
   unflattenObject,
@@ -20,31 +21,103 @@ const generateStringKeys = (keys: string[]): string => {
   return `export type StringKeys =\n${lines}\n`
 }
 
-const generateAppI18n = (namespaces: string[]): string => {
-  const registerCalls = namespaces
-    .map(ns => `registerNamespace('${ns}', { en: ${ns}En as Record<string, unknown> })`)
-    .join('\n')
+const generateRegisterCalls = (namespaces: string[]): string =>
+  namespaces.map(ns => `registerNamespace('${ns}', { en: ${ns}En as Record<string, unknown> })`).join('\n')
 
-  const lazyRegistrations = namespaces
+const generateLazyRegistrations = (namespaces: string[]): string =>
+  namespaces
     .map(
       ns => `registerLazyNamespace('${ns}', async (language: string) => {
   if (language === 'en') return {}
-  const loader = lazyModules[\`./generated/\${language}/${ns}.json\`]
-  if (!loader) return {}
-  return (await loader()) as Record<string, unknown>
+  return loadLazyNamespace(language, '${ns}')
 })`
     )
     .join('\n\n')
 
+// JSON-importing variant (Vite apps). Values come from the generated JSON, so
+// value changes require re-running strings:gen (or strings:watch).
+const generateAppI18n = (namespaces: string[]): string => {
   return `import { registerNamespace, registerLazyNamespace } from '@poc/strings'
 
 ${namespaces.map(ns => `import ${ns}En from './generated/en/${ns}.json'`).join('\n')}
 
-const lazyModules = import.meta.glob(['./generated/fr/*.json', './generated/es/*.json'], { import: 'default' })
+// Lazy (non-English) namespaces are loaded on demand via a dynamic import so
+// this works under both webpack and Vite. Only 'fr' and 'es' are known targets;
+// missing files resolve to an empty bundle (i18next falls back to English).
+const LAZY_LANGUAGES = ['fr', 'es']
 
-${registerCalls}
+const loadLazyNamespace = async (language: string, namespace: string): Promise<Record<string, unknown>> => {
+  if (!LAZY_LANGUAGES.includes(language)) return {}
+  try {
+    const mod = await import(
+      /* webpackChunkName: "strings-[request]" */
+      \`./generated/\${language}/\${namespace}.json\`
+    )
+    return (mod.default ?? mod) as Record<string, unknown>
+  } catch {
+    return {}
+  }
+}
 
-${lazyRegistrations}
+${generateRegisterCalls(namespaces)}
+
+${generateLazyRegistrations(namespaces)}
+`
+}
+
+// English (eager) import path for a namespace in a webpack app. The app's own
+// namespace lives in the app; `common` lives in the strings-common package
+// (resolved via the `@poc/strings-common` webpack alias). No files are copied.
+const yamlEnImport = (namespace: string): string =>
+  namespace === 'common'
+    ? `@poc/strings-common/strings/en/common.yaml`
+    : `./en/${namespace}.yaml`
+
+// A lazy dynamic-import case for one namespace. The path keeps `${language}`
+// dynamic (so any lazy language resolves) but a static prefix so webpack can
+// code-split. common resolves from the package; app namespaces from the app.
+const yamlLazyCase = (namespace: string): string => {
+  const importExpr =
+    namespace === 'common'
+      ? '`@poc/strings-common/strings/${language}/common.yaml`'
+      : `\`./\${language}/${namespace}.yaml\``
+  return `    case '${namespace}': {
+      const mod = await import(
+        /* webpackChunkName: "strings-${namespace}-[request]" */
+        ${importExpr}
+      )
+      return ((mod as { default?: Record<string, unknown> }).default ?? mod) as Record<string, unknown>
+    }`
+}
+
+// YAML-importing variant (webpack apps with yaml-loader). YAML is a first-class
+// module in the bundler graph, so value edits hot-reload natively with no
+// regeneration step. The generated JSON is not used at runtime for these apps.
+const generateAppI18nYaml = (namespaces: string[]): string => {
+  return `import { registerNamespace, registerLazyNamespace } from '@poc/strings'
+
+${namespaces.map(ns => `import ${ns}En from '${yamlEnImport(ns)}'`).join('\n')}
+
+// Lazy (non-English) namespaces load on demand via dynamic import of YAML,
+// which the yaml-loader turns into JSON modules (separate chunks per language).
+const LAZY_LANGUAGES = ['fr', 'es']
+
+const loadLazyNamespace = async (language: string, namespace: string): Promise<Record<string, unknown>> => {
+  if (!LAZY_LANGUAGES.includes(language)) return {}
+  try {
+    switch (namespace) {
+${namespaces.map(yamlLazyCase).join('\n')}
+      default:
+        return {}
+    }
+  } catch {
+    return {}
+  }
+}
+
+${generateRegisterCalls(namespaces)}
+
+${generateLazyRegistrations(namespaces)}
 `
 }
 
@@ -58,6 +131,10 @@ const generateForApp = (appName: string): void => {
   const namespaces = new Set<string>(['common'])
   const allKeys: string[] = []
 
+  // Webpack apps import YAML directly via yaml-loader (no runtime JSON emitted);
+  // Vite apps import the generated JSON.
+  const webpackApp = isWebpackApp(appName)
+
   for (const file of [...yamlFiles, ...commonYamlFiles]) {
     const meta = parseYamlPath(file)
     if (!meta) continue
@@ -70,10 +147,15 @@ const generateForApp = (appName: string): void => {
 
     const content = readYamlFile(file)
     const flat = flattenObject(content)
-    const nested = unflattenObject(flat)
 
-    const outputPath = path.join(stringsDir, 'generated', meta.language, `${meta.namespace}.json`)
-    writeJson(outputPath, nested)
+    // Webpack apps import YAML directly (own namespace from the app, `common`
+    // from the strings-common package via alias), so no runtime JSON is written.
+    // Vite apps import the generated JSON.
+    if (!webpackApp) {
+      const nested = unflattenObject(flat)
+      const outputPath = path.join(stringsDir, 'generated', meta.language, `${meta.namespace}.json`)
+      writeJson(outputPath, nested)
+    }
 
     if (meta.language === 'en') {
       for (const key of Object.keys(flat)) {
@@ -84,7 +166,8 @@ const generateForApp = (appName: string): void => {
 
   const appNamespaces = [...namespaces].filter(ns => ns === appName || ns === 'common')
   const appI18nPath = path.join(stringsDir, 'app-i18n.ts')
-  fs.writeFileSync(appI18nPath, generateAppI18n(appNamespaces), 'utf8')
+  const appI18nContent = webpackApp ? generateAppI18nYaml(appNamespaces) : generateAppI18n(appNamespaces)
+  fs.writeFileSync(appI18nPath, appI18nContent, 'utf8')
 
   const typesPath = path.join(stringsDir, 'generated', 'string-keys.ts')
   fs.writeFileSync(typesPath, generateStringKeys(allKeys), 'utf8')

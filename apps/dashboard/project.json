@@ -12,8 +12,21 @@
         "cwd": "apps/dashboard"
       }
     },
+    "dev:vite": {
+      "command": "pnpm run dev:vite",
+      "options": {
+        "cwd": "apps/dashboard"
+      }
+    },
     "build": {
       "command": "pnpm run build",
+      "options": {
+        "cwd": "apps/dashboard"
+      },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "build:vite": {
+      "command": "pnpm run build:vite",
       "options": {
         "cwd": "apps/dashboard"
       },

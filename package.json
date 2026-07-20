@@ -6,7 +6,9 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "build": "pnpm strings:gen && nx run-many -t build",
+    "build:vite": "pnpm strings:gen && nx run-many -t build:vite",
     "dev": "pnpm strings:gen && nx run @poc/dashboard:dev",
+    "dev:vite": "pnpm strings:gen && nx run @poc/dashboard:dev:vite",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
@@ -24,6 +26,7 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.4.1",
     "@typescript-eslint/eslint-plugin": "^8.35.1",
     "@typescript-eslint/parser": "^8.35.1",
+    "concurrently": "^9.1.0",
     "eslint": "catalog:",
     "eslint-config-prettier": "^10.1.2",
     "eslint-import-resolver-typescript": "^4.3.2",

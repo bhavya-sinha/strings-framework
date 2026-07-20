@@ -1,23 +1,47 @@
 import { registerNamespace, registerLazyNamespace } from '@poc/strings'
 
-import commonEn from './generated/en/common.json'
-import settingsEn from './generated/en/settings.json'
+import commonEn from '@poc/strings-common/strings/en/common.yaml'
+import settingsEn from './en/settings.yaml'
 
-const lazyModules = import.meta.glob(['./generated/fr/*.json', './generated/es/*.json'], { import: 'default' })
+// Lazy (non-English) namespaces load on demand via dynamic import of YAML,
+// which the yaml-loader turns into JSON modules (separate chunks per language).
+const LAZY_LANGUAGES = ['fr', 'es']
+
+const loadLazyNamespace = async (language: string, namespace: string): Promise<Record<string, unknown>> => {
+  if (!LAZY_LANGUAGES.includes(language)) return {}
+  try {
+    switch (namespace) {
+    case 'common': {
+      const mod = await import(
+        /* webpackChunkName: "strings-common-[request]" */
+        `@poc/strings-common/strings/${language}/common.yaml`
+      )
+      return ((mod as { default?: Record<string, unknown> }).default ?? mod) as Record<string, unknown>
+    }
+    case 'settings': {
+      const mod = await import(
+        /* webpackChunkName: "strings-settings-[request]" */
+        `./${language}/settings.yaml`
+      )
+      return ((mod as { default?: Record<string, unknown> }).default ?? mod) as Record<string, unknown>
+    }
+      default:
+        return {}
+    }
+  } catch {
+    return {}
+  }
+}
 
 registerNamespace('common', { en: commonEn as Record<string, unknown> })
 registerNamespace('settings', { en: settingsEn as Record<string, unknown> })
 
 registerLazyNamespace('common', async (language: string) => {
   if (language === 'en') return {}
-  const loader = lazyModules[`./generated/${language}/common.json`]
-  if (!loader) return {}
-  return (await loader()) as Record<string, unknown>
+  return loadLazyNamespace(language, 'common')
 })
 
 registerLazyNamespace('settings', async (language: string) => {
   if (language === 'en') return {}
-  const loader = lazyModules[`./generated/${language}/settings.json`]
-  if (!loader) return {}
-  return (await loader()) as Record<string, unknown>
+  return loadLazyNamespace(language, 'settings')
 })

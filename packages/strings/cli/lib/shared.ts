@@ -218,3 +218,9 @@ export const getAppNames = (): string[] => {
 export const getAppStringsDir = (appName: string): string => {
   return path.join(WORKSPACE_ROOT, 'apps', appName, 'src', 'strings')
 }
+
+// Webpack apps import YAML directly via yaml-loader, so they don't emit runtime
+// JSON. Detected by the presence of a webpack config in the app root.
+export const isWebpackApp = (appName: string): boolean => {
+  return fs.existsSync(path.join(WORKSPACE_ROOT, 'apps', appName, 'webpack.config.cjs'))
+}

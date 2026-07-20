@@ -1,6 +1,6 @@
 # Strings Framework
 
-This repo uses a co-located YAML → JSON strings pipeline powered by `@poc/strings`.
+This repo uses a co-located YAML strings pipeline powered by `@poc/strings`. All three apps run on **webpack** and import YAML directly via `yaml-loader` (native HMR, no runtime JSON). The generator can still emit JSON for a Vite app, but no app uses that path today. `pnpm dev` is the webpack path; `pnpm dev:vite` is a secondary standalone path parked as a known gap (Vite has no YAML importer yet).
 
 ## Packages
 
@@ -10,7 +10,7 @@ This repo uses a co-located YAML → JSON strings pipeline powered by `@poc/stri
 ## Add a string
 
 1. Edit your app's YAML: `apps/<app>/src/strings/en/<app>.yaml`
-2. Run `pnpm strings:gen` (or `pnpm strings:watch` during dev)
+2. Under `pnpm dev`, a **value** edit hot-reloads natively (webpack imports YAML directly). Adding/renaming a **key** auto-refreshes the typed `string-keys.ts` on the next rebuild via `GenerateStringTypesPlugin` — no manual `pnpm strings:gen` needed for keys either. (`strings:gen` is still needed when namespaces/apps change, since it regenerates `app-i18n.ts`.)
 3. Use it:
 
 ```tsx
@@ -48,9 +48,10 @@ Missing keys fall back to English via `fallbackLng: ['en']`.
 ## Onboard a new app
 
 1. Add `@poc/strings` and `@poc/strings-common` as `workspace:*` deps
-2. Create `apps/<app>/src/strings/en/<app>.yaml`
-3. Run `pnpm strings:gen` to generate `app-i18n.ts` and JSON bundles
-4. In `main.tsx`:
+2. Add an `apps/<app>/webpack.config.cjs` (mirror an existing app; it makes the app a webpack-YAML app) with the `yaml-loader` rule and the `@poc/strings-common` alias
+3. Create `apps/<app>/src/strings/en/<app>.yaml`
+4. Run `pnpm strings:gen` to generate `app-i18n.ts` (YAML variant) + typed `string-keys.ts` (no runtime JSON for webpack apps)
+5. In `main.tsx`:
 
 ```tsx
 import './strings/app-i18n'
@@ -67,11 +68,13 @@ render(
 ## CLI commands
 
 ```bash
-pnpm strings:gen      # compile YAML → JSON + types + app-i18n.ts
+pnpm strings:gen      # generate app-i18n.ts + typed string-keys.ts (JSON only for a Vite app)
 pnpm strings:lint     # duplicates, coverage, orphan keys; use --ci in CI
 pnpm strings:status   # searchable catalog + per-language coverage
-pnpm strings:watch    # regenerate on YAML changes
+pnpm strings:watch    # optional: re-validate + refresh types on YAML change (not part of `pnpm dev`)
 ```
+
+During `pnpm dev`/build the webpack `GenerateStringTypesPlugin` regenerates each app's `string-keys.ts` automatically (diff-guarded), so you rarely need `strings:watch`. Values hot-reload via `yaml-loader`.
 
 ## Plurals
 
@@ -87,12 +90,13 @@ Call with: `getString('dashboard.todos.count', { count: n })`
 
 ## Governance
 
-- Apps must not import another app's generated strings (only `@poc/strings` + `@poc/strings-common`)
+- Apps must not import another app's strings (only `@poc/strings` + `@poc/strings-common`)
 - `strings.allowlist.json` records intentional duplicate values
-- Generated JSON and types are committed; CI runs `strings:lint --ci` to catch stale output
+- Webpack apps commit only the typed `string-keys.ts` (no runtime JSON); a Vite app would also commit generated JSON. CI runs `strings:lint --ci` to catch stale output (the stale check skips webpack apps)
 
 ## Deferred (not in POC)
 
 - Module Federation shared singleton wiring
+- Un-parking the Vite standalone path (add `@rollup/plugin-yaml` to each `vite.config.ts`)
 - Design-system TranslationProvider bridge
 - RTL, ICU MessageFormat, external TMS integration

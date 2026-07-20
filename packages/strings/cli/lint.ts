@@ -7,6 +7,7 @@ import {
   flattenObject,
   getAppNames,
   getAppStringsDir,
+  isWebpackApp,
   normalizeValue,
   parseYamlPath,
   readYamlFile,
@@ -176,6 +177,10 @@ const checkStaleGenerated = (ci: boolean): string[] => {
   for (const file of discoverYamlFiles()) {
     const meta = parseYamlPath(file)
     if (!meta) continue
+    // Webpack apps import YAML directly and emit no runtime JSON, so there is
+    // nothing to compare against for staleness.
+    const appMatch = path.relative(WORKSPACE_ROOT, file).replace(/\\/g, '/').match(/^apps\/([^/]+)\//)
+    if (appMatch && isWebpackApp(appMatch[1])) continue
     const jsonPath = path.join(meta.outputRoot, meta.language, `${meta.namespace}.json`)
     const expected = expectedJson(file)
     const actual = fs.existsSync(jsonPath) ? fs.readFileSync(jsonPath, 'utf8') : ''

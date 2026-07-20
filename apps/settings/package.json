@@ -4,9 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5174",
+    "dev": "webpack serve --mode=development",
+    "dev:vite": "vite --port 5174",
     "typecheck": "tsc -b",
-    "build": "vite build",
+    "build": "webpack --mode=production",
+    "build:vite": "vite build",
     "lint": "eslint . --quiet",
     "preview": "vite preview",
     "pretty": "prettier --config ../../.prettierrc.yml --check ./src",
@@ -24,6 +26,7 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
+    "@swc/core": "^1.11.18",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^12.1.5",
     "@testing-library/user-event": "^14.6.1",
@@ -32,12 +35,23 @@
     "@types/react-router-dom": "^5",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.21",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.4",
     "eslint": "catalog:",
+    "html-webpack-plugin": "^5.6.3",
     "jsdom": "^26.1.0",
+    "mini-css-extract-plugin": "^2.10.0",
     "postcss": "^8.5.3",
+    "postcss-loader": "^8.1.1",
+    "swc-loader": "^0.2.6",
     "tailwindcss": "catalog:",
+    "terser-webpack-plugin": "^5.3.16",
     "typescript": "^5.8.0",
     "vite": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "webpack": "^5.98.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.0.4",
+    "yaml-loader": "^0.8.1"
   }
 }
